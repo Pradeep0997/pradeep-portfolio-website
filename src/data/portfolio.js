@@ -4,6 +4,11 @@ import rideshareImg from '../assets/rideshare.webp';
 import instituteImg from '../assets/institute.webp';
 import hallManagementImg from '../assets/hall-management.webp';
 import courseSimplifierImg from '../assets/course-simplifier.webp';
+import wastezeroImg from '../assets/wastezero.webp';
+import finmantraImg from '../assets/finmantra.webp';
+import studentCrmImg from '../assets/student-crm.webp';
+import servicenowLoanerImg from '../assets/servicenow-loaner.webp';
+import carbonTrackerImg from '../assets/carbon-tracker.webp';
 
 export const PROFILE = {
   name: 'Pradeep Reddy Settipalle',
@@ -38,7 +43,7 @@ export const HIGHLIGHTS = [
   { value: '500+', label: 'LeetCode Problems Solved' },
   { value: 'AIR 7,514', label: 'GATE 2026 (CS & Engg.)' },
   { value: '9.2 / 10', label: 'B.Tech CGPA (RGUKT)' },
-  { value: '4', label: 'Industry Roles & Internships' },
+  { value: '10', label: 'Shipped & Showcase Projects' },
 ];
 
 export const PILLARS = [
@@ -150,6 +155,34 @@ export const PROJECTS = [
     githubUrl: 'https://github.com/Pradeep0997/rideShare',
   },
   {
+    id: 'wastezero',
+    title: 'WasteZero — Smart Waste & Recycling',
+    subtitle: 'FOSS Hack 2026 · MIT Licensed Platform',
+    category: 'Full-Stack',
+    metric: 'FOSS Hack 2026',
+    description:
+      'Unified digital ecosystem connecting citizens, NGOs, and municipal bodies with location-tagged pickup requests, real-time Socket.io chat, an NGO cleanup marketplace, admin analytics, and RBAC.',
+    stack: ['React.js', 'Tailwind CSS', 'Node.js', 'Express.js', 'Socket.io', 'MongoDB Atlas', 'JWT'],
+    image: wastezeroImg,
+    imageAlt: 'WasteZero smart waste pickup and recycling platform landing page screenshot',
+    githubUrl: 'https://github.com/Pradeep0997/wastezero-platform',
+    liveUrl: 'https://wastezero-platform.vercel.app',
+  },
+  {
+    id: 'finmantra',
+    title: 'FinMantra — AI Financial Literacy Coach',
+    subtitle: 'Build the Future Showcase (Nov–Dec 2025)',
+    category: 'AI & Web',
+    metric: 'Gemini 1.5 + Fallback KB',
+    description:
+      'Empathetic AI investing coach for Indian beginners using analogy-driven Gemini 1.5 prompting, an interactive SIP/Compound Lab & Panic Simulator, risk assessment quiz, and a resilient fallback knowledge base.',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Gemini API', 'React Router'],
+    image: finmantraImg,
+    imageAlt: 'FinMantra Compound Lab interactive SIP wealth simulator screenshot',
+    githubUrl: 'https://github.com/Pradeep0997/Financial-literacy-coach-AI',
+    liveUrl: 'https://financial-literacy-coach-ai.vercel.app',
+  },
+  {
     id: 'institute-activity',
     title: 'Institute Activity Management System',
     subtitle: 'Academic Activity Tracker with RBAC',
@@ -176,6 +209,47 @@ export const PROJECTS = [
     githubUrl: null,
   },
   {
+    id: 'carbon-tracker',
+    title: 'Gamified Carbon Footprint Tracker',
+    subtitle: '1M1B Climate Impact Challenge',
+    category: 'AI & Web',
+    metric: 'CO₂ Charts & Badges',
+    description:
+      'Daily sustainability logger converting eco-habits into CO₂ savings with interactive Chart.js weekly visualizations, streak tracking, earned achievement badges, and personal/collective impact dashboards.',
+    stack: ['React 19', 'Chart.js', 'react-chartjs-2', 'Tailwind CSS', 'Lucide React'],
+    image: carbonTrackerImg,
+    imageAlt: 'Gamified Carbon Footprint Tracker Climate Impact Challenge screenshot',
+    githubUrl: 'https://github.com/Pradeep0997/carbon-footprint-tracker-1m1b',
+    liveUrl: 'https://carbon-footprint-tracker-1m1b.vercel.app',
+  },
+  {
+    id: 'servicenow-loaner',
+    title: 'Enterprise IT Asset & Loaner System',
+    subtitle: 'ServiceNow Custom App & Workflow Automation',
+    category: 'Mobile & Enterprise',
+    metric: 'CMDB + Flow Designer',
+    description:
+      'Custom ServiceNow application extending the core Task table to automate hardware reservations via Service Portal record producers, dynamic UI Policies, Flow Designer approval routing, notifications, and CMDB asset tracking.',
+    stack: ['ServiceNow', 'Task Table', 'Flow Designer', 'UI Policies', 'Service Portal', 'CMDB'],
+    image: servicenowLoanerImg,
+    imageAlt: 'ServiceNow Loaner Request custom table extending Task architecture screenshot',
+    githubUrl: 'https://github.com/Pradeep0997/servicenow-loaner-asset-management',
+  },
+  {
+    id: 'student-crm',
+    title: 'Student Lead Management (Mini CRM)',
+    subtitle: 'React Native (Expo) Mobile App',
+    category: 'Mobile & Enterprise',
+    metric: 'Offline AsyncStorage',
+    description:
+      'Cross-platform mobile CRM for creating, viewing, and deleting student leads with strict input validation, auto-generated avatars, modal course dropdown, stack navigation, and persistent AsyncStorage.',
+    stack: ['React Native', 'Expo', 'React Navigation', 'AsyncStorage', 'Ionicons', 'JavaScript'],
+    image: studentCrmImg,
+    imageAlt: 'Student Lead Management React Native mobile app list screen screenshot',
+    containImage: true,
+    githubUrl: 'https://github.com/Pradeep0997/student-lead-management-react-native',
+  },
+  {
     id: 'course-simplifier',
     title: 'Course Content Simplifier',
     subtitle: 'AI Text Simplification with IBM NLU & Cloudant',
@@ -194,7 +268,7 @@ export const SKILL_GROUPS = [
   {
     id: 'languages',
     title: 'Languages',
-    skills: ['Java', 'Python', 'Scala', 'JavaScript', 'C', 'SQL'],
+    skills: ['Java', 'Python', 'Scala', 'JavaScript (ES6+)', 'C', 'SQL'],
   },
   {
     id: 'frameworks',
@@ -207,7 +281,12 @@ export const SKILL_GROUPS = [
       'Slick ORM',
       'Node.js',
       'React.js',
+      'React Native (Expo)',
       'Express.js',
+      'Tailwind CSS',
+      'Framer Motion',
+      'Socket.io',
+      'Chart.js',
     ],
   },
   {
@@ -217,26 +296,39 @@ export const SKILL_GROUPS = [
       'Unit & Integration Testing',
       'Edge-Case & Failure-Mode Debugging',
       'RESTful API Design',
-      'JWT',
+      'JWT & Bcrypt',
       'OAuth 2.0',
+      'RBAC',
+      'Razorpay Webhooks',
       'JSON',
       'HTTP/HTTPS',
     ],
   },
   {
     id: 'databases',
-    title: 'Databases',
-    skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'JDBC', 'SQL Query Optimization'],
+    title: 'Databases & Storage',
+    skills: [
+      'PostgreSQL',
+      'MySQL',
+      'MongoDB Atlas',
+      'Redis',
+      'IBM Cloudant',
+      'AsyncStorage',
+      'JDBC',
+      'SQL Query Optimization',
+    ],
   },
   {
     id: 'tools',
-    title: 'Tools & Workflows',
+    title: 'Tools, Cloud & Platforms',
     skills: [
-      'Git',
-      'GitHub',
+      'Git & GitHub',
       'Maven',
+      'Vite',
       'Postman',
       'API Testing',
+      'ServiceNow (Flow Designer, CMDB, UI Policies)',
+      'Vercel & Render',
       'Agile Sprint Workflows',
       'Technical Documentation',
     ],
@@ -248,6 +340,9 @@ export const SKILL_GROUPS = [
       'Object-Oriented Programming (OOP)',
       'Data Structures & Algorithms',
       'Design Patterns',
+      'Google Gemini API',
+      'Prompt Engineering',
+      'IBM NLU',
       'Deep Learning & LLM Fundamentals',
     ],
   },

@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Github, Maximize2, X } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Github, Maximize2, X } from 'lucide-react';
 import { PROJECTS } from '../../data/portfolio.js';
 import { useReveal } from '../../hooks/useReveal.js';
 import './Projects.css';
 
-const CATEGORIES = ['All', 'Full-Stack', 'Backend & Java', 'AI & Web'];
+const CATEGORIES = ['All', 'Full-Stack', 'Backend & Java', 'AI & Web', 'Mobile & Enterprise'];
 
 const Projects = () => {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -57,8 +57,8 @@ const Projects = () => {
             <span className="section-eyebrow">Projects</span>
             <h2 className="section-title">Selected Engineering Work</h2>
             <p className="section-desc">
-              Production-style full-stack, backend, and AI-enabled systems highlighting architecture,
-              security, performance, and measurable outcomes.
+              Full-stack, backend, AI, mobile, and enterprise systems highlighting architecture,
+              security, usability, and measurable outcomes.
             </p>
           </div>
 
@@ -89,9 +89,9 @@ const Projects = () => {
             <article
               key={project.id}
               className="project-card"
-              style={{ '--stagger': `${index * 60}ms` }}
+              style={{ '--stagger': `${Math.min(index, 6) * 55}ms` }}
             >
-              <div className="project-media">
+              <div className={`project-media ${project.containImage ? 'is-contain-frame' : ''}`}>
                 <button
                   type="button"
                   className="project-media-btn"
@@ -101,7 +101,7 @@ const Projects = () => {
                   <img
                     src={project.image}
                     alt={project.imageAlt}
-                    className="project-img"
+                    className={`project-img ${project.containImage ? 'is-contain' : ''}`}
                     loading="lazy"
                   />
                   <span className="project-expand-badge" aria-hidden="true">
@@ -130,20 +130,34 @@ const Projects = () => {
                 </div>
 
                 <div className="project-footer">
-                  {project.githubUrl ? (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="project-link"
-                    >
-                      <Github size={15} aria-hidden="true" />
-                      <span>View Source Code</span>
-                      <ArrowUpRight size={14} aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <span className="project-note">Academic / Internal System</span>
-                  )}
+                  <div className="project-links-group">
+                    {project.githubUrl ? (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-link"
+                      >
+                        <Github size={15} aria-hidden="true" />
+                        <span>Source Code</span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <span className="project-note">Academic / Internal System</span>
+                    )}
+
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-link is-live"
+                      >
+                        <ExternalLink size={14} aria-hidden="true" />
+                        <span>Live Demo</span>
+                      </a>
+                    )}
+                  </div>
 
                   <button
                     type="button"
@@ -197,20 +211,33 @@ const Projects = () => {
 
             <div className="lightbox-footer">
               <span className="project-metric">{previewProject.metric}</span>
-              {previewProject.githubUrl ? (
-                <a
-                  href={previewProject.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary btn-sm"
-                >
-                  <Github size={15} aria-hidden="true" />
-                  View Source Code
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              ) : (
-                <span className="project-note">Academic / Internal System</span>
-              )}
+              <div className="lightbox-actions">
+                {previewProject.liveUrl && (
+                  <a
+                    href={previewProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-secondary btn-sm"
+                  >
+                    <ExternalLink size={14} aria-hidden="true" />
+                    Live Demo
+                  </a>
+                )}
+                {previewProject.githubUrl ? (
+                  <a
+                    href={previewProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary btn-sm"
+                  >
+                    <Github size={15} aria-hidden="true" />
+                    Source Code
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                ) : (
+                  <span className="project-note">Academic / Internal System</span>
+                )}
+              </div>
             </div>
           </div>
         </div>
