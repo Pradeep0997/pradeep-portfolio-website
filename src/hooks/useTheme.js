@@ -27,7 +27,15 @@ export const useTheme = () => {
   }, [theme]);
 
   useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return undefined;
+    }
+
     const media = window.matchMedia('(prefers-color-scheme: dark)');
+    if (typeof media.addEventListener !== 'function') {
+      return undefined;
+    }
+
     const handleChange = (event) => {
       try {
         if (!localStorage.getItem(STORAGE_KEY)) {
@@ -37,6 +45,7 @@ export const useTheme = () => {
         setTheme(event.matches ? 'dark' : 'light');
       }
     };
+
     media.addEventListener('change', handleChange);
     return () => media.removeEventListener('change', handleChange);
   }, []);

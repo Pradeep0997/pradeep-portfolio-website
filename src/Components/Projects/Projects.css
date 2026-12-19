@@ -136,27 +136,6 @@
   pointer-events: none;
 }
 
-.project-concept-pill {
-  position: absolute;
-  left: 12px;
-  top: 12px;
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-  background: var(--badge-glass);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--border-strong);
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  pointer-events: none;
-}
-
-.project-img.is-contained {
-  object-position: center center;
-}
-
 .project-media-btn:hover .project-expand-badge,
 .project-media-btn:focus-visible .project-expand-badge {
   opacity: 1;

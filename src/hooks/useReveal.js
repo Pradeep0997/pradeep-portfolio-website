@@ -3,7 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 export const useReveal = (options = {}) => {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(() => {
-    if (typeof window === 'undefined') return true;
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return true;
+    }
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
 

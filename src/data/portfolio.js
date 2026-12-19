@@ -21,7 +21,7 @@ export const PROFILE = {
   phone: '+91 70937 50310',
   phoneHref: 'tel:+917093750310',
   resumeUrl:
-    'https://drive.google.com/file/d/11eHJopoGd-mwBg7-yOxxjaocRlsdqfuA/view?usp=sharing',
+    'https://drive.google.com/file/d/1uxGsinSY6BGLsB8PvD-D1LvJ9z0cye8t/view?usp=sharing',
   portrait: portraitImg,
   socials: {
     linkedin: 'https://www.linkedin.com/in/settipalle-pradeep-reddy-7aa659230',
@@ -172,8 +172,7 @@ export const PROJECTS = [
       'Centralized student records using Java Servlets, Spring MVC, JSP, and JDBC with optimized indexed SQL queries and full CRUD operations, reducing average record-retrieval time by an estimated 50%.',
     stack: ['Java', 'Spring MVC', 'JSP', 'Servlets', 'JDBC', 'Indexed SQL'],
     image: hallManagementImg,
-    imageAlt: 'Illustrative dashboard preview for the Hall Management Centre System',
-    illustrativePreview: true,
+    imageAlt: 'Hall Management Centre System dashboard preview',
     githubUrl: null,
   },
   {

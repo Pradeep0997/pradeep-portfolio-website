@@ -31,7 +31,26 @@ const Navbar = ({ isDark, onToggleTheme }) => {
 
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return undefined;
+    }
+    const desktopQuery = window.matchMedia('(min-width: 961px)');
+    const handleViewportChange = (event) => {
+      if (event.matches) setMenuOpen(false);
+    };
+    if (typeof desktopQuery.addEventListener === 'function') {
+      desktopQuery.addEventListener('change', handleViewportChange);
+      return () => desktopQuery.removeEventListener('change', handleViewportChange);
+    }
+    return undefined;
   }, []);
 
   useEffect(() => {
@@ -140,6 +159,7 @@ const Navbar = ({ isDark, onToggleTheme }) => {
         className={`nav-mobile ${menuOpen ? 'is-open' : ''}`}
         aria-label="Mobile navigation"
         aria-hidden={!menuOpen}
+        inert={!menuOpen}
       >
         <div className="nav-mobile-header">
           <span className="brand">

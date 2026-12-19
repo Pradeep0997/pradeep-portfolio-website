@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Github, Maximize2, X } from 'lucide-react';
 import { PROJECTS } from '../../data/portfolio.js';
 import { useReveal } from '../../hooks/useReveal.js';
@@ -10,14 +10,24 @@ const Projects = () => {
   const [activeCategory, setActiveCategory] = useState('All');
   const [previewProject, setPreviewProject] = useState(null);
   const [sectionRef, isVisible] = useReveal();
+  const closeBtnRef = useRef(null);
+  const lastTriggerRef = useRef(null);
 
   const filteredProjects =
     activeCategory === 'All'
       ? PROJECTS
       : PROJECTS.filter((project) => project.category === activeCategory);
 
+  const openPreview = (project, triggerEl) => {
+    if (!project?.image) return;
+    lastTriggerRef.current = triggerEl || document.activeElement;
+    setPreviewProject(project);
+  };
+
   useEffect(() => {
     if (!previewProject) return undefined;
+
+    closeBtnRef.current?.focus();
 
     const onKeyDown = (event) => {
       if (event.key === 'Escape') setPreviewProject(null);
@@ -30,6 +40,9 @@ const Projects = () => {
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', onKeyDown);
+      if (lastTriggerRef.current && typeof lastTriggerRef.current.focus === 'function') {
+        lastTriggerRef.current.focus();
+      }
     };
   }, [previewProject]);
 
@@ -82,20 +95,15 @@ const Projects = () => {
                 <button
                   type="button"
                   className="project-media-btn"
-                  onClick={() => setPreviewProject(project)}
+                  onClick={(event) => openPreview(project, event.currentTarget)}
                   aria-label={`Preview image of ${project.title}`}
                 >
                   <img
                     src={project.image}
                     alt={project.imageAlt}
-                    className={`project-img ${project.illustrativePreview ? 'is-contained' : ''}`}
+                    className="project-img"
                     loading="lazy"
                   />
-                  {project.illustrativePreview && (
-                    <span className="project-concept-pill" aria-hidden="true">
-                      Illustrative UI
-                    </span>
-                  )}
                   <span className="project-expand-badge" aria-hidden="true">
                     <Maximize2 size={14} />
                     <span>Preview</span>
@@ -140,7 +148,7 @@ const Projects = () => {
                   <button
                     type="button"
                     className="project-preview-link"
-                    onClick={() => setPreviewProject(project)}
+                    onClick={(event) => openPreview(project, event.currentTarget)}
                   >
                     <Maximize2 size={14} aria-hidden="true" />
                     <span>Enlarge</span>
@@ -166,12 +174,10 @@ const Projects = () => {
                 <h3 id="lightbox-title" className="lightbox-title">
                   {previewProject.title}
                 </h3>
-                <p className="lightbox-subtitle">
-                  {previewProject.subtitle}
-                  {previewProject.illustrativePreview ? ' · Illustrative dashboard concept' : ''}
-                </p>
+                <p className="lightbox-subtitle">{previewProject.subtitle}</p>
               </div>
               <button
+                ref={closeBtnRef}
                 type="button"
                 className="lightbox-close"
                 aria-label="Close preview"
@@ -203,7 +209,7 @@ const Projects = () => {
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               ) : (
-                <span className="project-note">Illustrative preview (private academic repo)</span>
+                <span className="project-note">Academic / Internal System</span>
               )}
             </div>
           </div>

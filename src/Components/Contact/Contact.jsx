@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   Check,
@@ -15,32 +15,47 @@ import {
 } from 'lucide-react';
 import { PROFILE } from '../../data/portfolio.js';
 import { useReveal } from '../../hooks/useReveal.js';
+import { CONTACT_LIMITS, validateContactForm } from '../../utils/validation.js';
 import './Contact.css';
 
 const WEB3FORMS_KEY =
   import.meta.env.VITE_WEB3FORMS_KEY || 'a0c74195-e35c-43c1-8015-46e2cc15ad36';
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const INITIAL_FORM = { name: '', email: '', message: '', botcheck: '' };
 
 const Contact = () => {
-  const [formState, setFormState] = useState({
-    name: '',
-    email: '',
-    message: '',
-    botcheck: '',
-  });
+  const [formState, setFormState] = useState(INITIAL_FORM);
   const [invalidFields, setInvalidFields] = useState({});
   const [status, setStatus] = useState({ type: 'idle', message: '' });
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState('idle'); // 'idle' | 'copied' | 'error'
   const [sectionRef, isVisible] = useReveal();
+
+  const copyTimerRef = useRef(null);
+  const abortRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      if (abortRef.current) abortRef.current.abort();
+    };
+  }, []);
+
+  const scheduleCopyReset = () => {
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => setCopyState('idle'), 2200);
+  };
 
   const handleCopyEmail = async () => {
     try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Clipboard API unavailable');
+      }
       await navigator.clipboard.writeText(PROFILE.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setCopyState('copied');
+      scheduleCopyReset();
     } catch {
-      setCopied(false);
+      setCopyState('error');
+      scheduleCopyReset();
     }
   };
 
@@ -50,40 +65,30 @@ const Contact = () => {
     if (invalidFields[name]) {
       setInvalidFields((prev) => ({ ...prev, [name]: false }));
     }
-    if (status.type !== 'idle') {
+    if (status.type !== 'idle' && status.type !== 'submitting') {
       setStatus({ type: 'idle', message: '' });
     }
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (status.type === 'submitting') return;
 
-    if (formState.botcheck) {
-      return;
-    }
+    const validation = validateContactForm(formState);
+    if (validation.isBot) return;
 
-    const trimmedName = formState.name.trim();
-    const trimmedEmail = formState.email.trim();
-    const trimmedMessage = formState.message.trim();
-
-    const errors = {};
-    if (!trimmedName) errors.name = true;
-    if (!trimmedEmail || !EMAIL_REGEX.test(trimmedEmail)) errors.email = true;
-    if (!trimmedMessage) errors.message = true;
-
-    if (Object.keys(errors).length > 0) {
-      setInvalidFields(errors);
-      setStatus({
-        type: 'error',
-        message: errors.email && trimmedEmail
-          ? 'Please enter a valid email address.'
-          : 'Please fill in your name, email, and message.',
-      });
+    if (!validation.valid) {
+      setInvalidFields(validation.errors);
+      setStatus({ type: 'error', message: validation.errorMessage });
       return;
     }
 
     setInvalidFields({});
     setStatus({ type: 'submitting', message: '' });
+
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const timeoutId = setTimeout(() => controller.abort(), CONTACT_LIMITS.requestTimeoutMs);
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
@@ -92,41 +97,52 @@ const Contact = () => {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
+        signal: controller.signal,
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          name: trimmedName,
-          email: trimmedEmail,
-          message: trimmedMessage,
+          name: validation.values.name,
+          email: validation.values.email,
+          message: validation.values.message,
           botcheck: '',
-          subject: `Portfolio Inquiry from ${trimmedName}`,
+          subject: `Portfolio Inquiry from ${validation.values.name}`,
           from_name: 'Pradeep Portfolio Website',
         }),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
       if (response.ok && data.success) {
         setStatus({
           type: 'success',
           message: 'Thank you for reaching out. Your message has been sent successfully.',
         });
-        setFormState({ name: '', email: '', message: '', botcheck: '' });
+        setFormState(INITIAL_FORM);
       } else {
         setStatus({
           type: 'error',
           message:
-            data.message || 'Could not send your message right now. Please email me directly.',
+            data.message ||
+            'The server could not process your message right now. Please email me directly.',
         });
       }
-    } catch {
+    } catch (error) {
+      const isTimeout = error?.name === 'AbortError';
       setStatus({
         type: 'error',
-        message: 'Network error while sending your message. Please email me directly.',
+        message: isTimeout
+          ? 'The request timed out. Please try again or email me directly.'
+          : 'Network error while sending your message. Please email me directly.',
       });
+    } finally {
+      clearTimeout(timeoutId);
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+      }
     }
   };
 
   const isSubmitting = status.type === 'submitting';
+  const copied = copyState === 'copied';
 
   return (
     <section id="contact" className="section">
@@ -157,13 +173,19 @@ const Contact = () => {
               </a>
               <button
                 type="button"
-                className={`copy-btn ${copied ? 'is-copied' : ''}`}
+                className={`copy-btn ${copied ? 'is-copied' : ''} ${copyState === 'error' ? 'is-error' : ''}`}
                 onClick={handleCopyEmail}
-                aria-label={copied ? 'Email address copied' : 'Copy email address'}
-                title={copied ? 'Copied!' : 'Copy email'}
+                aria-label={
+                  copied
+                    ? 'Email address copied'
+                    : copyState === 'error'
+                      ? 'Could not copy email automatically'
+                      : 'Copy email address'
+                }
+                title={copied ? 'Copied!' : copyState === 'error' ? 'Copy failed' : 'Copy email'}
               >
-                {copied ? <Check size={15} /> : <Copy size={15} />}
-                <span>{copied ? 'Copied' : 'Copy'}</span>
+                {copied ? <Check size={15} /> : copyState === 'error' ? <AlertCircle size={15} /> : <Copy size={15} />}
+                <span>{copied ? 'Copied' : copyState === 'error' ? 'Failed' : 'Copy'}</span>
               </button>
             </div>
 
@@ -242,11 +264,13 @@ const Contact = () => {
                 name="name"
                 type="text"
                 autoComplete="name"
+                maxLength={CONTACT_LIMITS.nameMax}
                 placeholder="Jane Doe"
                 className={`form-input ${invalidFields.name ? 'is-invalid' : ''}`}
                 aria-invalid={Boolean(invalidFields.name)}
                 value={formState.name}
                 onChange={handleChange}
+                disabled={isSubmitting}
                 required
               />
             </div>
@@ -260,11 +284,13 @@ const Contact = () => {
                 name="email"
                 type="email"
                 autoComplete="email"
+                maxLength={CONTACT_LIMITS.emailMax}
                 placeholder="jane@company.com"
                 className={`form-input ${invalidFields.email ? 'is-invalid' : ''}`}
                 aria-invalid={Boolean(invalidFields.email)}
                 value={formState.email}
                 onChange={handleChange}
+                disabled={isSubmitting}
                 required
               />
             </div>
@@ -277,11 +303,13 @@ const Contact = () => {
                 id="contact-message"
                 name="message"
                 rows={5}
+                maxLength={CONTACT_LIMITS.messageMax}
                 placeholder="Share details about your role, project, or question..."
                 className={`form-textarea ${invalidFields.message ? 'is-invalid' : ''}`}
                 aria-invalid={Boolean(invalidFields.message)}
                 value={formState.message}
                 onChange={handleChange}
+                disabled={isSubmitting}
                 required
               />
             </div>

@@ -99,6 +99,12 @@ a.contact-detail-card:hover,
   background: var(--success-soft);
 }
 
+.copy-btn.is-error {
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+  background: var(--danger-soft);
+}
+
 .contact-profiles {
   padding-top: 12px;
   display: flex;
