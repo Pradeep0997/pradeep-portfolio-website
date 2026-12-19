@@ -1,6 +1,8 @@
 import portraitImg from '../assets/portrait.webp';
 import melodiaImg from '../assets/melodia.webp';
+import rideshareImg from '../assets/rideshare.webp';
 import instituteImg from '../assets/institute.webp';
+import hallManagementImg from '../assets/hall-management.webp';
 import courseSimplifierImg from '../assets/course-simplifier.webp';
 
 export const PROFILE = {
@@ -143,7 +145,8 @@ export const PROJECTS = [
     description:
       'Architected a secure ride-booking platform with Spring Security, role-based access control, Razorpay payment webhooks, OpenRouteService routing, and unit/integration test coverage.',
     stack: ['Java', 'Spring Boot', 'Spring Security', 'React.js', 'Razorpay', 'OpenRouteService'],
-    visualType: 'rideshare',
+    image: rideshareImg,
+    imageAlt: 'RideShare web application search and direct ride matches screenshot',
     githubUrl: 'https://github.com/Pradeep0997/rideShare',
   },
   {
@@ -168,7 +171,9 @@ export const PROJECTS = [
     description:
       'Centralized student records using Java Servlets, Spring MVC, JSP, and JDBC with optimized indexed SQL queries and full CRUD operations, reducing average record-retrieval time by an estimated 50%.',
     stack: ['Java', 'Spring MVC', 'JSP', 'Servlets', 'JDBC', 'Indexed SQL'],
-    visualType: 'hall',
+    image: hallManagementImg,
+    imageAlt: 'Illustrative dashboard preview for the Hall Management Centre System',
+    illustrativePreview: true,
     githubUrl: null,
   },
   {

@@ -6,7 +6,7 @@ import './Navbar.css';
 
 const Navbar = ({ isDark, onToggleTheme }) => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeId, setActiveId] = useState('about');
+  const [activeId, setActiveId] = useState('');
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -18,6 +18,15 @@ const Navbar = ({ isDark, onToggleTheme }) => {
       const docHeight =
         document.documentElement.scrollHeight - document.documentElement.clientHeight;
       setProgress(docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0);
+
+      if (scrollTop < 140) {
+        setActiveId('');
+        return;
+      }
+
+      if (docHeight > 0 && scrollTop >= docHeight - 24) {
+        setActiveId(NAV_ITEMS[NAV_ITEMS.length - 1].id);
+      }
     };
 
     onScroll();

@@ -38,8 +38,6 @@
   --grid-dot: rgba(15, 23, 42, 0.065);
   --hero-glow: rgba(29, 78, 216, 0.085);
   --hero-glow-2: rgba(79, 70, 229, 0.06);
-  --visual-bg-1: #f8fbff;
-  --visual-bg-2: #f8fafc;
   --badge-glass: rgba(255, 255, 255, 0.92);
   --backdrop: rgba(15, 23, 42, 0.42);
 
@@ -88,8 +86,6 @@
   --grid-dot: rgba(148, 163, 184, 0.11);
   --hero-glow: rgba(59, 130, 246, 0.18);
   --hero-glow-2: rgba(99, 102, 241, 0.13);
-  --visual-bg-1: #0f172a;
-  --visual-bg-2: #0c1424;
   --badge-glass: rgba(17, 24, 39, 0.88);
   --backdrop: rgba(2, 6, 23, 0.72);
 
@@ -128,6 +124,26 @@ html {
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scrollbar-color: var(--border-strong) var(--bg-subtle);
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-subtle);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+  border: 2px solid var(--bg-subtle);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
 }
 
 body {

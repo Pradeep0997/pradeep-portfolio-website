@@ -1,89 +1,37 @@
-import React, { useState } from 'react';
-import {
-  ArrowUpRight,
-  Car,
-  CreditCard,
-  Database,
-  FileSearch,
-  Github,
-  MapPin,
-  ShieldCheck,
-  Table2,
-} from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowUpRight, Github, Maximize2, X } from 'lucide-react';
 import { PROJECTS } from '../../data/portfolio.js';
 import { useReveal } from '../../hooks/useReveal.js';
 import './Projects.css';
 
 const CATEGORIES = ['All', 'Full-Stack', 'Backend & Java', 'AI & Web'];
 
-const RideShareVisual = () => (
-  <div className="project-visual visual-rideshare" aria-hidden="true">
-    <div className="visual-top-bar">
-      <span className="visual-pill">Spring Boot API</span>
-      <span className="visual-pill is-accent">JWT · RBAC</span>
-    </div>
-    <div className="visual-flow">
-      <div className="visual-node">
-        <MapPin size={18} />
-        <span>OpenRoute</span>
-      </div>
-      <div className="visual-connector" />
-      <div className="visual-node is-primary">
-        <Car size={18} />
-        <span>Ride Engine</span>
-      </div>
-      <div className="visual-connector" />
-      <div className="visual-node">
-        <CreditCard size={18} />
-        <span>Razorpay</span>
-      </div>
-    </div>
-    <div className="visual-footer-bar">
-      <span>Webhooks · Unit &amp; Integration Tests</span>
-      <span className="visual-status">
-        <ShieldCheck size={13} /> Secured
-      </span>
-    </div>
-  </div>
-);
-
-const HallManagementVisual = () => (
-  <div className="project-visual visual-hall" aria-hidden="true">
-    <div className="visual-top-bar">
-      <span className="visual-pill">Java · Spring MVC</span>
-      <span className="visual-pill is-emerald">~50% Faster SQL</span>
-    </div>
-    <div className="visual-flow">
-      <div className="visual-node">
-        <Table2 size={18} />
-        <span>JSP / Servlets</span>
-      </div>
-      <div className="visual-connector" />
-      <div className="visual-node is-primary">
-        <FileSearch size={18} />
-        <span>JDBC CRUD</span>
-      </div>
-      <div className="visual-connector" />
-      <div className="visual-node">
-        <Database size={18} />
-        <span>Indexed SQL</span>
-      </div>
-    </div>
-    <div className="visual-footer-bar">
-      <span>Centralized Student Records System</span>
-      <span className="visual-status">Full CRUD</span>
-    </div>
-  </div>
-);
-
 const Projects = () => {
   const [activeCategory, setActiveCategory] = useState('All');
+  const [previewProject, setPreviewProject] = useState(null);
   const [sectionRef, isVisible] = useReveal();
 
   const filteredProjects =
     activeCategory === 'All'
       ? PROJECTS
       : PROJECTS.filter((project) => project.category === activeCategory);
+
+  useEffect(() => {
+    if (!previewProject) return undefined;
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setPreviewProject(null);
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [previewProject]);
 
   return (
     <section id="projects" className="section section-subtle">
@@ -117,22 +65,42 @@ const Projects = () => {
           </div>
         </div>
 
-        <div className="projects-grid">
-          {filteredProjects.map((project) => (
-            <article key={project.id} className="project-card">
+        <p className="sr-only" aria-live="polite">
+          Showing {filteredProjects.length}{' '}
+          {filteredProjects.length === 1 ? 'project' : 'projects'}
+          {activeCategory !== 'All' ? ` in ${activeCategory}` : ''}.
+        </p>
+
+        <div key={activeCategory} className="projects-grid">
+          {filteredProjects.map((project, index) => (
+            <article
+              key={project.id}
+              className="project-card"
+              style={{ '--stagger': `${index * 60}ms` }}
+            >
               <div className="project-media">
-                {project.image ? (
+                <button
+                  type="button"
+                  className="project-media-btn"
+                  onClick={() => setPreviewProject(project)}
+                  aria-label={`Preview image of ${project.title}`}
+                >
                   <img
                     src={project.image}
                     alt={project.imageAlt}
-                    className="project-img"
+                    className={`project-img ${project.illustrativePreview ? 'is-contained' : ''}`}
                     loading="lazy"
                   />
-                ) : project.visualType === 'rideshare' ? (
-                  <RideShareVisual />
-                ) : (
-                  <HallManagementVisual />
-                )}
+                  {project.illustrativePreview && (
+                    <span className="project-concept-pill" aria-hidden="true">
+                      Illustrative UI
+                    </span>
+                  )}
+                  <span className="project-expand-badge" aria-hidden="true">
+                    <Maximize2 size={14} />
+                    <span>Preview</span>
+                  </span>
+                </button>
               </div>
 
               <div className="project-body">
@@ -168,12 +136,79 @@ const Projects = () => {
                   ) : (
                     <span className="project-note">Academic / Internal System</span>
                   )}
+
+                  <button
+                    type="button"
+                    className="project-preview-link"
+                    onClick={() => setPreviewProject(project)}
+                  >
+                    <Maximize2 size={14} aria-hidden="true" />
+                    <span>Enlarge</span>
+                  </button>
                 </div>
               </div>
             </article>
           ))}
         </div>
       </div>
+
+      {previewProject && (
+        <div
+          className="lightbox-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="lightbox-title"
+          onClick={() => setPreviewProject(null)}
+        >
+          <div className="lightbox-dialog" onClick={(event) => event.stopPropagation()}>
+            <div className="lightbox-header">
+              <div>
+                <h3 id="lightbox-title" className="lightbox-title">
+                  {previewProject.title}
+                </h3>
+                <p className="lightbox-subtitle">
+                  {previewProject.subtitle}
+                  {previewProject.illustrativePreview ? ' · Illustrative dashboard concept' : ''}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="lightbox-close"
+                aria-label="Close preview"
+                onClick={() => setPreviewProject(null)}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="lightbox-media">
+              <img
+                src={previewProject.image}
+                alt={previewProject.imageAlt}
+                className="lightbox-img"
+              />
+            </div>
+
+            <div className="lightbox-footer">
+              <span className="project-metric">{previewProject.metric}</span>
+              {previewProject.githubUrl ? (
+                <a
+                  href={previewProject.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary btn-sm"
+                >
+                  <Github size={15} aria-hidden="true" />
+                  View Source Code
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              ) : (
+                <span className="project-note">Illustrative preview (private academic repo)</span>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
