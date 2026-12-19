@@ -1,53 +1,69 @@
 import React from 'react';
-import './About.css'
-import theme_pattern from '../../assets/theme_pattern.svg';
-import profile_img from '../../assets/profile1.jpeg';
+import { Cpu, Globe, Server, ShieldCheck } from 'lucide-react';
+import { PILLARS, PROFILE } from '../../data/portfolio.js';
+import './About.css';
 
-const About = ()=> {
+const PILLAR_ICONS = {
+  backend: Server,
+  concurrency: Cpu,
+  quality: ShieldCheck,
+};
 
-    return(
-        <div  id='about' className='about'>
-            <div className="about-title">
-                <h1>About me</h1>
-                <img src={theme_pattern} alt="" />
-            </div>
-            <div className="about-sections">
-                <div className="about-left">
-                    <img src={profile_img} alt="" />
-                </div>
-                <div className="about-right">
-                    <div className="about-para">
-                        <p>I am a dedicated Fullstack Developer with one year of hands-on experience through internships and real-world projects.I enjoy building clean, responsive web applications using HTML, CSS, JavaScript, ReactJS, and Node.js. </p>
-                        <p>I’m passionate about learning, collaborating, and delivering work that makes a real difference. </p>
-                    </div>
-                    <div className="about-skills">
-                        <div className="about-skill"> <p>HTML & CSS</p> <hr style={{width: "85%" }}/> </div>
-                        <div className="about-skill"> <p>React JS</p><hr style={{width: "70%" }}/> </div>
-                        <div className="about-skill"> <p>Node Js </p><hr style={{width: "65%" }}/> </div>
-                       <div className="about-skill"> <p>Java</p> <hr style={{width: "55%" }}/> </div>
-                       <div className="about-skill"> <p>SQL</p> <hr style={{width: "65%" }}/> </div>
-                    </div>
-                </div>
-            </div>
-            <div className="about-achievements">
-                <div className="about-achievement">
-                    <h1>1+</h1>
-                    <p>YEARS OF EXPERIENCE</p>
-                </div>
-                <hr />
-                <div className="about-achievement">
-                    <h1>5+</h1>
-                    <p>PROJECTS COMPLETED </p>
-                </div>
-                <hr />
-                <div className="about-achievement">
-                    <h1>2+</h1>
-                    <p>HAPPY CLIENTS </p>
-                </div>
-
-            </div>
+const About = () => {
+  return (
+    <section id="about" className="section section-subtle">
+      <div className="container">
+        <div className="section-header">
+          <span className="section-eyebrow">About</span>
+          <h2 className="section-title">Engineering reliable systems with clarity</h2>
+          <p className="section-desc">
+            A concise overview of my background across backend engineering, concurrent JVM services,
+            and full-stack delivery.
+          </p>
         </div>
-    );
+
+        <div className="about-grid">
+          <div className="about-copy">
+            <p>{PROFILE.summary}</p>
+            <p>{PROFILE.summarySecondary}</p>
+
+            <div className="about-languages">
+              <div className="about-lang-label">
+                <Globe size={16} aria-hidden="true" />
+                <span>Languages</span>
+              </div>
+              <div className="about-lang-list">
+                {PROFILE.languages.map((lang) => (
+                  <span key={lang.name} className="lang-pill">
+                    <strong>{lang.name}</strong>
+                    <span className="lang-sep">·</span>
+                    <span>{lang.level}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="pillars-list">
+            {PILLARS.map((pillar) => {
+              const Icon = PILLAR_ICONS[pillar.id] || Server;
+              return (
+                <article key={pillar.id} className="pillar-card">
+                  <div className="pillar-icon" aria-hidden="true">
+                    <Icon size={18} />
+                  </div>
+                  <div>
+                    <h3 className="pillar-title">{pillar.title}</h3>
+                    <p className="pillar-desc">{pillar.description}</p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default About;
