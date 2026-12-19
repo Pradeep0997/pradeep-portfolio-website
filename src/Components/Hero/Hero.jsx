@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   ArrowRight,
+  CheckCircle2,
   Code2,
   FileText,
   Github,
@@ -14,7 +15,8 @@ import './Hero.css';
 const Hero = () => {
   return (
     <section id="home" className="hero-section">
-      <div className="container">
+      <div className="hero-backdrop" aria-hidden="true" />
+      <div className="container hero-container">
         <div className="hero-grid">
           <div className="hero-content">
             <div className="hero-status">
@@ -22,9 +24,17 @@ const Hero = () => {
               <span>{PROFILE.status}</span>
             </div>
 
-            <h1 className="hero-title">{PROFILE.name}</h1>
+            <h1 className="hero-title">
+              Pradeep Reddy{' '}
+              <span className="hero-title-accent">Settipalle</span>
+            </h1>
+
             <p className="hero-role">{PROFILE.role}</p>
-            <p className="hero-summary">{PROFILE.headline} Specialized in Java, Spring Boot, Scala/Akka, PostgreSQL, and reliable RESTful APIs powering production OTT platforms.</p>
+
+            <p className="hero-summary">
+              {PROFILE.headline} Specialized in Java, Spring Boot, Scala/Akka, PostgreSQL, and
+              reliable RESTful APIs powering production OTT platforms.
+            </p>
 
             <div className="hero-location">
               <MapPin size={15} aria-hidden="true" />
@@ -83,18 +93,25 @@ const Hero = () => {
           </div>
 
           <div className="hero-media">
+            <div className="portrait-glow" aria-hidden="true" />
             <div className="portrait-frame">
               <img
                 src={PROFILE.portrait}
                 alt={`Portrait of ${PROFILE.name}`}
                 className="portrait-img"
                 width="360"
-                height="440"
+                height="450"
               />
             </div>
+
             <div className="portrait-badge">
-              <span className="portrait-badge-title">RGUKT, RK Valley</span>
-              <span className="portrait-badge-sub">B.Tech CSE · CGPA 9.2 / 10</span>
+              <span className="portrait-badge-icon" aria-hidden="true">
+                <CheckCircle2 size={16} />
+              </span>
+              <div>
+                <span className="portrait-badge-title">RGUKT, RK Valley</span>
+                <span className="portrait-badge-sub">B.Tech CSE · CGPA 9.2 / 10</span>
+              </div>
             </div>
           </div>
         </div>

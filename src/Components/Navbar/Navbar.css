@@ -3,17 +3,17 @@
   top: 0;
   z-index: 100;
   height: var(--header-height);
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid transparent;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
 }
 
 .navbar-header.is-scrolled {
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--header-bg-scrolled);
   border-bottom-color: var(--border);
-  box-shadow: 0 1px 8px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--shadow-xs);
 }
 
 .navbar-inner {
@@ -27,10 +27,10 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   font-weight: 700;
   color: var(--text);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .brand-badge {
@@ -39,12 +39,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 9px;
-  background: var(--accent);
+  border-radius: 10px;
+  background: var(--accent-gradient);
   color: #ffffff;
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  box-shadow: var(--shadow-xs);
 }
 
 .brand-name {
@@ -54,21 +55,22 @@
 .nav-desktop {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
 }
 
 .nav-list {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   list-style: none;
 }
 
 .nav-link {
+  position: relative;
   display: inline-block;
   padding: 6px 12px;
   border-radius: var(--radius-sm);
-  font-size: 0.9rem;
+  font-size: 0.89rem;
   font-weight: 500;
   color: var(--text-secondary);
   transition: color 0.16s ease, background-color 0.16s ease;
@@ -80,22 +82,49 @@
 }
 
 .nav-link.is-active {
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--accent-soft);
 }
 
-.nav-toggle {
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 14px;
+  border-left: 1px solid var(--border);
+}
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent-gradient);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.nav-mobile-controls {
   display: none;
   align-items: center;
+  gap: 8px;
+}
+
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .nav-toggle:hover {
@@ -107,21 +136,21 @@
   position: fixed;
   inset: 0;
   z-index: 140;
-  background: rgba(15, 23, 42, 0.36);
-  backdrop-filter: blur(2px);
+  background: var(--backdrop);
+  backdrop-filter: blur(3px);
 }
 
 .nav-mobile {
   display: none;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .nav-desktop {
     display: none;
   }
 
-  .nav-toggle {
-    display: inline-flex;
+  .nav-mobile-controls {
+    display: flex;
   }
 
   .nav-mobile {
@@ -168,7 +197,7 @@
     display: block;
     padding: 12px 14px;
     border-radius: var(--radius-sm);
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     font-weight: 500;
     color: var(--text-secondary);
     transition: background-color 0.15s ease, color 0.15s ease;
@@ -177,12 +206,19 @@
   .nav-mobile-link:hover,
   .nav-mobile-link.is-active {
     background: var(--accent-soft);
-    color: var(--accent);
+    color: var(--accent-text);
+  }
+
+  .nav-mobile-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
   }
 
   .nav-mobile-resume {
     width: 100%;
     padding: 12px 18px;
-    margin-top: 16px;
   }
 }

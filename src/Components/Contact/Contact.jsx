@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import {
   AlertCircle,
+  Check,
   CheckCircle2,
   Code2,
+  Copy,
   Github,
   Linkedin,
   Mail,
@@ -11,6 +13,7 @@ import {
   Send,
 } from 'lucide-react';
 import { PROFILE } from '../../data/portfolio.js';
+import { useReveal } from '../../hooks/useReveal.js';
 import './Contact.css';
 
 const WEB3FORMS_KEY =
@@ -19,6 +22,18 @@ const WEB3FORMS_KEY =
 const Contact = () => {
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState({ type: 'idle', message: '' });
+  const [copied, setCopied] = useState(false);
+  const [sectionRef, isVisible] = useReveal();
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -86,7 +101,10 @@ const Contact = () => {
 
   return (
     <section id="contact" className="section">
-      <div className="container">
+      <div
+        ref={sectionRef}
+        className={`container reveal ${isVisible ? 'is-visible' : ''}`}
+      >
         <div className="section-header">
           <span className="section-eyebrow">Contact</span>
           <h2 className="section-title">Get in Touch</h2>
@@ -98,15 +116,27 @@ const Contact = () => {
 
         <div className="contact-grid">
           <div className="contact-info">
-            <a href={`mailto:${PROFILE.email}`} className="contact-detail-card">
-              <div className="contact-icon" aria-hidden="true">
-                <Mail size={18} />
-              </div>
-              <div>
-                <span className="contact-label">Email</span>
-                <span className="contact-value">{PROFILE.email}</span>
-              </div>
-            </a>
+            <div className="contact-detail-card is-email-card">
+              <a href={`mailto:${PROFILE.email}`} className="contact-detail-main">
+                <div className="contact-icon" aria-hidden="true">
+                  <Mail size={18} />
+                </div>
+                <div>
+                  <span className="contact-label">Email</span>
+                  <span className="contact-value">{PROFILE.email}</span>
+                </div>
+              </a>
+              <button
+                type="button"
+                className={`copy-btn ${copied ? 'is-copied' : ''}`}
+                onClick={handleCopyEmail}
+                aria-label={copied ? 'Email copied' : 'Copy email address'}
+                title={copied ? 'Copied!' : 'Copy email'}
+              >
+                {copied ? <Check size={15} /> : <Copy size={15} />}
+                <span>{copied ? 'Copied' : 'Copy'}</span>
+              </button>
+            </div>
 
             <a href={PROFILE.phoneHref} className="contact-detail-card">
               <div className="contact-icon" aria-hidden="true">

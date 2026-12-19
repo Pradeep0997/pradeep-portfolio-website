@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding-left: 28px;
+  padding-left: 30px;
 }
 
 .timeline::before {
@@ -14,7 +14,7 @@
   bottom: 12px;
   left: 7px;
   width: 2px;
-  background: var(--border);
+  background: linear-gradient(180deg, var(--accent) 0%, var(--border) 38%, var(--border) 100%);
 }
 
 .timeline-item {
@@ -23,33 +23,56 @@
 
 .timeline-marker {
   position: absolute;
-  left: -28px;
-  top: 26px;
+  left: -30px;
+  top: 28px;
   width: 16px;
   height: 16px;
   border-radius: 50%;
   background: var(--surface);
   border: 2px solid var(--border-strong);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.timeline-item:hover .timeline-marker {
+  border-color: var(--accent);
+  transform: scale(1.1);
 }
 
 .timeline-marker.is-current {
   border-color: var(--accent);
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
+  background: var(--accent-gradient);
+  box-shadow: 0 0 0 5px var(--accent-soft);
 }
 
 .exp-card {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 26px 28px;
   box-shadow: var(--shadow-xs);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.exp-card.is-current {
+  border-color: var(--accent-border);
+}
+
+.exp-card.is-current::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent-gradient);
 }
 
 .exp-card:hover {
-  border-color: var(--border-strong);
+  border-color: var(--accent-border);
   box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
 }
 
 .exp-header {
@@ -70,20 +93,20 @@
 }
 
 .exp-role {
-  font-size: 1.15rem;
+  font-size: 1.18rem;
   font-weight: 700;
   color: var(--text);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .exp-current-badge {
   display: inline-flex;
   align-items: center;
-  padding: 2px 9px;
+  padding: 2px 10px;
   border-radius: var(--radius-full);
   background: var(--success-soft);
   border: 1px solid var(--success-border);
-  color: #065f46;
+  color: var(--success-text);
   font-size: 0.72rem;
   font-weight: 600;
 }
@@ -132,14 +155,14 @@
   margin: 0 0 18px 18px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
   color: var(--text-secondary);
   font-size: 0.95rem;
-  line-height: 1.65;
+  line-height: 1.66;
 }
 
 .exp-highlights li::marker {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .exp-stack {

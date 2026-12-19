@@ -1,6 +1,7 @@
 import React from 'react';
 import { Cpu, Globe, Server, ShieldCheck } from 'lucide-react';
 import { PILLARS, PROFILE } from '../../data/portfolio.js';
+import { useReveal } from '../../hooks/useReveal.js';
 import './About.css';
 
 const PILLAR_ICONS = {
@@ -10,9 +11,14 @@ const PILLAR_ICONS = {
 };
 
 const About = () => {
+  const [sectionRef, isVisible] = useReveal();
+
   return (
     <section id="about" className="section section-subtle">
-      <div className="container">
+      <div
+        ref={sectionRef}
+        className={`container reveal ${isVisible ? 'is-visible' : ''}`}
+      >
         <div className="section-header">
           <span className="section-eyebrow">About</span>
           <h2 className="section-title">Engineering reliable systems with clarity</h2>

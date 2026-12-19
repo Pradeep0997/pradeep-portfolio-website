@@ -2,6 +2,7 @@
   border-top: 1px solid var(--border);
   background: var(--bg-subtle);
   padding: 28px 0;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .footer-inner {
@@ -33,13 +34,15 @@
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-secondary);
-  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease,
+    transform 0.16s ease;
 }
 
 .footer-icon-link:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--accent-border);
   background: var(--accent-soft);
+  transform: translateY(-1px);
 }
 
 .footer-top-link {
@@ -54,12 +57,13 @@
   font-size: 0.82rem;
   font-weight: 500;
   color: var(--text-secondary);
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
 }
 
 .footer-top-link:hover {
   color: var(--text);
   border-color: var(--border-strong);
+  transform: translateY(-1px);
 }
 
 @media (max-width: 600px) {

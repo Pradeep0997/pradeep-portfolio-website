@@ -8,6 +8,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { SKILL_GROUPS } from '../../data/portfolio.js';
+import { useReveal } from '../../hooks/useReveal.js';
 import './Skills.css';
 
 const GROUP_ICONS = {
@@ -20,9 +21,14 @@ const GROUP_ICONS = {
 };
 
 const Skills = () => {
+  const [sectionRef, isVisible] = useReveal();
+
   return (
     <section id="skills" className="section">
-      <div className="container">
+      <div
+        ref={sectionRef}
+        className={`container reveal ${isVisible ? 'is-visible' : ''}`}
+      >
         <div className="section-header">
           <span className="section-eyebrow">Skills</span>
           <h2 className="section-title">Technical Expertise</h2>

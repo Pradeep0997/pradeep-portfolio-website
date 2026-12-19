@@ -1,12 +1,18 @@
 import React from 'react';
 import { Award, GraduationCap, Trophy } from 'lucide-react';
 import { CERTIFICATIONS, EDUCATION } from '../../data/portfolio.js';
+import { useReveal } from '../../hooks/useReveal.js';
 import './Education.css';
 
 const Education = () => {
+  const [sectionRef, isVisible] = useReveal();
+
   return (
     <section id="education" className="section section-subtle">
-      <div className="container">
+      <div
+        ref={sectionRef}
+        className={`container reveal ${isVisible ? 'is-visible' : ''}`}
+      >
         <div className="section-header">
           <span className="section-eyebrow">Credentials</span>
           <h2 className="section-title">Education &amp; Certifications</h2>

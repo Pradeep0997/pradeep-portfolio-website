@@ -1,7 +1,7 @@
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 48px;
+  gap: 52px;
   align-items: start;
 }
 
@@ -9,14 +9,14 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
-  font-size: 1rem;
-  line-height: 1.75;
+  font-size: 1.01rem;
+  line-height: 1.78;
   color: var(--text-secondary);
 }
 
 .about-languages {
   margin-top: 8px;
-  padding-top: 20px;
+  padding-top: 22px;
   border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
@@ -42,12 +42,13 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  padding: 7px 13px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface);
   font-size: 0.85rem;
   color: var(--text-secondary);
+  box-shadow: var(--shadow-xs);
 }
 
 .lang-pill strong {
@@ -69,42 +70,44 @@
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  padding: 20px;
+  padding: 22px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-xs);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .pillar-card:hover {
   border-color: var(--accent-border);
   box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
 }
 
 .pillar-icon {
   flex-shrink: 0;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 10px;
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
-  color: var(--accent);
+  color: var(--accent-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .pillar-title {
-  font-size: 0.98rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 700;
   color: var(--text);
-  margin-bottom: 4px;
+  margin-bottom: 5px;
+  letter-spacing: -0.01em;
 }
 
 .pillar-desc {
-  font-size: 0.9rem;
-  line-height: 1.6;
+  font-size: 0.91rem;
+  line-height: 1.62;
   color: var(--text-secondary);
 }
 

@@ -1,17 +1,25 @@
 import React, { useEffect, useState } from 'react';
 import { FileText, Menu, X } from 'lucide-react';
 import { NAV_ITEMS, PROFILE } from '../../data/portfolio.js';
+import ThemeToggle from '../ThemeToggle/ThemeToggle.jsx';
 import './Navbar.css';
 
-const Navbar = () => {
+const Navbar = ({ isDark, onToggleTheme }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState('about');
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 12);
+      const scrollTop = window.scrollY;
+      setScrolled(scrollTop > 12);
+
+      const docHeight =
+        document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      setProgress(docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0);
     };
+
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -78,35 +86,44 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
-          <a
-            href={PROFILE.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary btn-sm"
-          >
-            <FileText size={15} aria-hidden="true" />
-            Resume
-          </a>
+
+          <div className="nav-actions">
+            <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
+            <a
+              href={PROFILE.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary btn-sm"
+            >
+              <FileText size={15} aria-hidden="true" />
+              Resume
+            </a>
+          </div>
         </nav>
 
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-nav"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <div className="nav-mobile-controls">
+          <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X size={21} /> : <Menu size={21} />}
+          </button>
+        </div>
       </div>
 
+      <div
+        className="scroll-progress"
+        style={{ transform: `scaleX(${progress / 100})` }}
+        aria-hidden="true"
+      />
+
       {menuOpen && (
-        <div
-          className="nav-backdrop"
-          aria-hidden="true"
-          onClick={closeMenu}
-        />
+        <div className="nav-backdrop" aria-hidden="true" onClick={closeMenu} />
       )}
 
       <nav
@@ -128,7 +145,7 @@ const Navbar = () => {
             aria-label="Close navigation menu"
             onClick={closeMenu}
           >
-            <X size={22} />
+            <X size={21} />
           </button>
         </div>
 
@@ -147,17 +164,20 @@ const Navbar = () => {
           ))}
         </ul>
 
-        <a
-          href={PROFILE.resumeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-primary nav-mobile-resume"
-          tabIndex={menuOpen ? 0 : -1}
-          onClick={closeMenu}
-        >
-          <FileText size={16} aria-hidden="true" />
-          View Resume
-        </a>
+        <div className="nav-mobile-footer">
+          <ThemeToggle isDark={isDark} onToggle={onToggleTheme} showLabel />
+          <a
+            href={PROFILE.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary nav-mobile-resume"
+            tabIndex={menuOpen ? 0 : -1}
+            onClick={closeMenu}
+          >
+            <FileText size={16} aria-hidden="true" />
+            View Resume
+          </a>
+        </div>
       </nav>
     </header>
   );

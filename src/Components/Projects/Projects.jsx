@@ -11,6 +11,7 @@ import {
   Table2,
 } from 'lucide-react';
 import { PROJECTS } from '../../data/portfolio.js';
+import { useReveal } from '../../hooks/useReveal.js';
 import './Projects.css';
 
 const CATEGORIES = ['All', 'Full-Stack', 'Backend & Java', 'AI & Web'];
@@ -77,6 +78,7 @@ const HallManagementVisual = () => (
 
 const Projects = () => {
   const [activeCategory, setActiveCategory] = useState('All');
+  const [sectionRef, isVisible] = useReveal();
 
   const filteredProjects =
     activeCategory === 'All'
@@ -85,7 +87,10 @@ const Projects = () => {
 
   return (
     <section id="projects" className="section section-subtle">
-      <div className="container">
+      <div
+        ref={sectionRef}
+        className={`container reveal ${isVisible ? 'is-visible' : ''}`}
+      >
         <div className="projects-top">
           <div className="section-header projects-header">
             <span className="section-eyebrow">Projects</span>

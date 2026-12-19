@@ -1,12 +1,18 @@
 import React from 'react';
 import { Briefcase, Calendar, MapPin } from 'lucide-react';
 import { EXPERIENCE } from '../../data/portfolio.js';
+import { useReveal } from '../../hooks/useReveal.js';
 import './Experience.css';
 
 const Experience = () => {
+  const [sectionRef, isVisible] = useReveal();
+
   return (
     <section id="experience" className="section">
-      <div className="container">
+      <div
+        ref={sectionRef}
+        className={`container reveal ${isVisible ? 'is-visible' : ''}`}
+      >
         <div className="section-header">
           <span className="section-eyebrow">Experience</span>
           <h2 className="section-title">Professional Experience</h2>
@@ -23,7 +29,7 @@ const Experience = () => {
                 className={`timeline-marker ${item.current ? 'is-current' : ''}`}
                 aria-hidden="true"
               />
-              <article className="exp-card">
+              <article className={`exp-card ${item.current ? 'is-current' : ''}`}>
                 <div className="exp-header">
                   <div>
                     <div className="exp-title-row">
